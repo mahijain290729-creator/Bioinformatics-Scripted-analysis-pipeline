@@ -1,24 +1,50 @@
 # Bioinformatics-Scripted-analysis-pipeline
-Globin Comparison Pipeline
+# Globin Comparison Pipeline
 
-Downloads five globin proteins from NCBI and compares each with human beta globin.
+A one-command pipeline that downloads globin proteins from NCBI, compares each with human beta globin and ranks them by identity.
 
-Needs Python and an internet connection. No extra packages.
+## Question
+Which of these globins is most similar to human beta globin?
 
-Steps and files kept in results/
+## Sequences
+| Accession | Protein |
+|---|---|
+| NP_000509.1 | Human beta globin (query) |
+| P02024.2 | Gorilla beta globin |
+| NP_000510.1 | Human delta globin |
+| NP_000550.2 | Human gamma-1 globin |
+| NP_000508.1 | Human alpha globin |
 
-Download sequences: 01_sequences.fasta
+## Pipeline steps
+| Step | What it does | File in `results/` |
+|---|---|---|
+| 1 | Downloads the sequences | `01_sequences.fasta` |
+| 2 | Measures sequence lengths | `02_lengths.csv` |
+| 3 | Aligns each sequence with the query | `03_identity.csv` |
+| 4 | Writes a ranked report | `04_report.txt` |
 
-Measure lengths: 02_lengths.csv
+## Parameters
+Set at the top of `Scripted analysis pipeline.ipynb`: query, accessions, output folder and alignment scores (match 1, mismatch 0, gap -1).
 
-Global alignment against the query: 03_identity.csv
+## Decisions
+- Global (Needleman-Wunsch) alignment, because the proteins are similar in length.
+- Accession version numbers pin the input records.
+- Intermediate files are kept so each step can be checked.
 
-Report: 04_report.txt
+## Results
+Identity to query NP_000509.1
+NP_000509.1: 100.0%
+P02024.2: 99.32%
+NP_000510.1: 93.2%
+NP_000550.2: 72.79%
+NP_000508.1: 43.62%
 
-Decisions
 
-Accessions include version numbers, so the same records are requested each time.
+## Interpretation
+- Closest match other than the query:P02024.2
+- Least similar:NP_000508.1        
 
-All settings are at the top of pipeline.py.
-
-Alignment uses simple scores (match 1, mismatch 0, gap -1), so values may differ slightly from BLAST.
+## Limitations
+- Only five proteins are compared.
+- Simple scoring means values may differ from BLAST.
+- Sequence similarity alone does not prove function.
