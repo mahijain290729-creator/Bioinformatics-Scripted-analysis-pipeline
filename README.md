@@ -32,12 +32,12 @@ Set at the top of `Scripted analysis pipeline.ipynb`: query, accessions, output 
 - Intermediate files are kept so each step can be checked.
 
 ## Results
-Identity to query NP_000509.1
-NP_000509.1: 100.0%
-P02024.2: 99.32%
-NP_000510.1: 93.2%
-NP_000550.2: 72.79%
-NP_000508.1: 43.62%
+- Identity to query NP_000509.1
+- NP_000509.1: 100.0%
+- P02024.2: 99.32%
+- NP_000510.1: 93.2%
+- NP_000550.2: 72.79%
+- NP_000508.1: 43.62%
 
 
 ## Interpretation
